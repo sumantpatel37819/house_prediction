@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 California House Price Predictor</h1>
+            <p>Predict median house values using machine learning</p>
+        </header>
+
+        <!-- Status Section -->
+        <section class="status-section">
+            <h2>API Status</h2>
+            <div id="status" class="status-loading">
+                <span>Checking API status...</span>
+            </div>
+            <div id="model-info" class="model-info hidden">
+                <h3>Model Information</h3>
+                <div id="model-details"></div>
+            </div>
+        </section>
+
+        <!-- Prediction Form -->
+        <section class="prediction-section">
+            <h2>Predict House Price</h2>
+            <form id="prediction-form" class="house-form">
+                <div class="form-grid">
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="longitude">Longitude *</label>
+                        <input type="number" id="longitude" name="longitude" step="any" required 
+                               placeholder="-122.23" min="-180" max="180">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="latitude">Latitude *</label>
+                        <input type="number" id="latitude" name="latitude" step="any" required 
+                               placeholder="37.88" min="-90" max="90">
+                    </div>
+
+                    <!-- Property Details -->
+                    <div class="form-group">
+                        <label for="housing_median_age">Housing Median Age *</label>
+                        <input type="number" id="housing_median_age" name="housing_median_age" required 
+                               placeholder="41" min="1" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="total_rooms">Total Rooms *</label>
+                        <input type="number" id="total_rooms" name="total_rooms" required 
+                               placeholder="880" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="total_bedrooms">Total Bedrooms *</label>
+                        <input type="number" id="total_bedrooms" name="total_bedrooms" required 
+                               placeholder="129" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="population">Population *</label>
+                        <input type="number" id="population" name="population" required 
+                               placeholder="322" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="households">Households *</label>
+                        <input type="number" id="households" name="households" required 
+                               placeholder="126" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="median_income">Median Income *</label>
+                        <input type="number" id="median_income" name="median_income" step="any" required 
+                               placeholder="8.3252" min="0" max="15">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="ocean_proximity">Ocean Proximity *</label>
+                        <select id="ocean_proximity" name="ocean_proximity" required>
+                            <option value="">Select ocean proximity</option>
+                            <option value="NEAR BAY">Near Bay</option>
+                            <option value="<1H OCEAN">&lt;1H Ocean</option>
+                            <option value="INLAND">Inland</option>
+                            <option value="NEAR OCEAN">Near Ocean</option>
+                            <option value="ISLAND">Island</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="predict-btn" class="btn-primary">
+                    Predict Price
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <h2>Prediction Result</h2>
+            <div id="prediction-result" class="prediction-result">
+                <div class="price-display">
+                    <span id="predicted-price" class="price">$0</span>
+                    <span class="currency">USD</span>
+                </div>
+                <div id="prediction-details" class="prediction-details"></div>
+            </div>
+        </section>
+
+        <!-- Sample Data Section -->
+        <section class="samples-section">
+            <h2>Sample Data</h2>
+            <div class="sample-buttons">
+                <button class="btn-secondary" onclick="loadSample('sample1')">
+                    Sample 1: Bay Area House
+                </button>
+                <button class="btn-secondary" onclick="loadSample('sample2')">
+                    Sample 2: Inland House
+                </button>
+                <button class="btn-secondary" onclick="loadSample('sample3')">
+                    Sample 3: Ocean View
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="error-section" class="error-section hidden">
+            <h2>Error</h2>
+            <div id="error-message" class="error-message"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p>California House Price Prediction Model | Machine Learning API</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
